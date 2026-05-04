@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio personale di Andrea Simonazzi - Studente di Scienze Applicate">
+  <meta name="author" content="Andrea Simonazzi">
+  <meta name="theme-color" content="#667eea">
+  
+  <title>Andrea Simonazzi - Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* 1. CONFIGURAZIONE GENERALE */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      color: #000000;
+    }
+
+    /* Modalità scura */
+    body.dark-mode {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1f1f1f 100%) !important;
+      color: #ffffff !important;
+    }
+
+    body.dark-mode .btn {
+      background-color: #333;
+      color: #fff;
+      border: 1px solid #555;
+    }
+
+    body.dark-mode .btn:hover {
+      background: linear-gradient(135deg, #444 0%, #555 100%);
+      color: white;
+    }
+
+    body.dark-mode .modal-content {
+      background-color: #2a2a2a;
+      color: #ffffff;
+    }
+
+    body.dark-mode .modal-content h2 {
+      color: #f093fb;
+    }
+
+    body.dark-mode .form-group label {
+      color: #ffffff;
+    }
+
+    body.dark-mode .form-group input,
+    body.dark-mode .form-group textarea {
+      background-color: #3a3a3a;
+      color: #ffffff;
+      border-color: #555;
+    }
+
+    body.dark-mode .form-group input:focus,
+    body.dark-mode .form-group textarea:focus {
+      border-color: #f093fb;
+    }
+
+    body.dark-mode .modal-close {
+      color: #f093fb;
+    }
+
+    body.dark-mode #theme-toggle {
+      border-color: rgba(240, 147, 251, 0.8);
+      background-color: rgba(240, 147, 251, 0.1);
+      color: #f093fb;
+    }
+
+    /* Particelle animate di sfondo */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 200px 200px;
+      animation: float 20s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    /* Blob decorativo */
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+      animation: blobAnimation 8s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes blobAnimation {
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      25% {
+        transform: translate(30px, -30px) scale(1.1);
+      }
+
+      50% {
+        transform: translate(-20px, 20px) scale(0.9);
+      }
+
+      75% {
+        transform: translate(50px, 10px) scale(1.05);
+      }
+    }
+
+    /* Pulsante tema - Posizionato fisso in alto a destra */
+    .theme-switch {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+      animation: slideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #theme-toggle {
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    #theme-toggle:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    #theme-toggle:active {
+      transform: scale(0.98);
+    }
+
+    /* 2. STILE INTESTAZIONE */
+    header {
+      text-align: center;
+      color: white;
+      margin-bottom: 50px;
+      margin-top: 40px;
+      animation: slideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .profile-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 6px solid white;
+      object-fit: cover;
+      margin-bottom: 25px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(255, 255, 255, 0.3),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+      animation: pulse 3.5s ease-in-out infinite, slideDown 0.8s ease-out;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .profile-img::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      right: -6px;
+      bottom: -6px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #ff6b6b, #667eea, #764ba2, #f093fb, #ff6b6b);
+      background-size: 300% 300%;
+      animation: gradientRotate 6s ease infinite;
+      z-index: -1;
+      opacity: 0.7;
+    }
+
+    @keyframes gradientRotate {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .profile-img:hover {
+      transform: scale(1.08) rotateZ(5deg);
+    }
+
+    @keyframes pulse {
+      0%,
+      100% {
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.3),
+          0 0 40px rgba(255, 255, 255, 0.3),
+          inset 0 0 20px rgba(255, 255, 255, 0.2);
+      }
+
+      50% {
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.3),
+          0 0 60px rgba(255, 255, 255, 0.5),
+          inset 0 0 20px rgba(255, 255, 255, 0.3);
+      }
+    }
+
+    header h1 {
+      font-size: 3.2em;
+      margin-bottom: 12px;
+      font-weight: 800;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+      letter-spacing: -1px;
+      background: linear-gradient(45deg, #ffffff, #f0f0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    header p {
+      font-size: 1.25em;
+      opacity: 0.95;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    /* 3. IL CONTENITORE DEI BOTTONI */
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 500px;
+      animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 4. STILE BOTTONI */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 18px 32px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #667eea;
+      text-decoration: none;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 1.05em;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.2),
+        0 0 20px rgba(255, 255, 255, 0.1);
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+    }
+
+    /* Effetto shine */
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transition: left 0.6s ease;
+      z-index: 0;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    /* Effetto glow */
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(240, 147, 251, 0.1));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      border-radius: 16px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .btn:hover::after {
+      opacity: 1;
+    }
+
+    /* 5. EFFETTO HOVER: L'anima del sito */
+    .btn:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(102, 126, 234, 0.4);
+      background: linear-gradient(135deg, #ffffff 0%, #f5f7ff 100%);
+      color: #667eea;
+    }
+
+    .btn:active {
+      transform: translateY(-3px) scale(0.97);
+    }
+
+    .btn-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .btn i {
+      font-size: 1.6em;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn:hover i {
+      transform: rotate(15deg) scale(1.2);
+    }
+
+    /* Stagger animation per i bottoni */
+    .btn:nth-child(1) {
+      animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s both;
+    }
+
+    .btn:nth-child(2) {
+      animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s both;
+    }
+
+    .btn:nth-child(3) {
+      animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s both;
+    }
+
+    .btn:nth-child(4) {
+      animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s both;
+    }
+
+    .btn:nth-child(5) {
+      animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.65s both;
+    }
+
+    footer {
+      margin-top: 60px;
+      color: white;
+      text-align: center;
+      opacity: 0.9;
+      animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s both;
+      font-weight: 400;
+      font-size: 1em;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer p {
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Badge di statistiche */
+    .stats-badge {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 30px;
+      animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.85s both;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-item {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 15px 25px;
+      border-radius: 12px;
+      color: white;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .stat-item:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-3px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .stat-number {
+      font-size: 1.8em;
+      font-weight: 800;
+      color: #f093fb;
+    }
+
+    .stat-label {
+      font-size: 0.9em;
+      opacity: 0.8;
+      margin-top: 5px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+      width: 90%;
+      animation: slideUp 0.4s ease;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 2em;
+      cursor: pointer;
+      color: #667eea;
+      transition: all 0.3s ease;
+    }
+
+    .modal-close:hover {
+      transform: rotate(90deg);
+    }
+
+    .modal h2 {
+      color: #667eea;
+      margin-bottom: 20px;
+      font-size: 1.8em;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1em;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .theme-switch {
+        top: 10px;
+        right: 10px;
+      }
+
+      #theme-toggle {
+        padding: 10px 18px;
+        font-size: 14px;
+      }
+
+      header h1 {
+        font-size: 2.4em;
+      }
+
+      header p {
+        font-size: 1.05em;
+      }
+
+      .profile-img {
+        width: 140px;
+        height: 140px;
+      }
+
+      .container {
+        max-width: 100%;
+      }
+
+      .btn {
+        padding: 16px 28px;
+        font-size: 1em;
+        gap: 12px;
+      }
+
+      .btn i {
+        font-size: 1.4em;
+      }
+
+      .stats-badge {
+        gap: 15px;
+      }
+
+      .modal-content {
+        padding: 30px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 15px;
+      }
+
+      .theme-switch {
+        top: 8px;
+        right: 8px;
+      }
+
+      #theme-toggle {
+        padding: 8px 14px;
+        font-size: 12px;
+      }
+
+      header {
+        margin-bottom: 30px;
+        margin-top: 20px;
+      }
+
+      header h1 {
+        font-size: 2em;
+      }
+
+      header p {
+        font-size: 0.95em;
+      }
+
+      .profile-img {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 15px;
+      }
+
+      .container {
+        gap: 12px;
+      }
+
+      .btn {
+        padding: 14px 24px;
+        font-size: 0.95em;
+        border-radius: 12px;
+      }
+
+      .btn-content {
+        gap: 10px;
+      }
+
+      footer {
+        font-size: 0.9em;
+        margin-top: 40px;
+      }
+
+      .stats-badge {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .modal-content {
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Pulsante tema in alto a destra -->
+  <div class="theme-switch">
+    <button id="theme-toggle">🌙 Modalità Notte</button>
+  </div>
+
+  <header>
+    <img src="https://i.postimg.cc/t42x5vmz/Immagine-2026-03-24-191512.png" alt="Foto Profilo di Andrea Simonazzi" class="profile-img">
+    <h1>@andrea.07z5s</h1>
+    <p>Studente di Scienze applicate | Appassionato di calcio ⚽️</p>
+  </header>
+
+  <main class="container">
+    <a href="https://instagram.com/andrea.07z5s" target="_blank" rel="noopener noreferrer" class="btn">
+      <div class="btn-content">
+        <i class="fab fa-instagram"></i>
+        <span>Seguimi su Instagram</span>
+      </div>
+    </a>
+
+    <a href="https://torricellimi.edu.it/" target="_blank" rel="noopener noreferrer" class="btn">
+      <div class="btn-content">
+        <i class="fas fa-school"></i>
+        <span>Il mio istituto</span>
+      </div>
+    </a>
+
+    <a href="https://www.tiktok.com/@andrea07.20142" target="_blank" rel="noopener noreferrer" class="btn">
+      <div class="btn-content">
+        <i class="fab fa-tiktok"></i>
+        <span>Seguimi su TikTok</span>
+      </div>
+    </a>
+
+    <a href="https://www.csi.milano.it/albo/squadre/barbarigo-ca-open-a-11-primav-4768.html" target="_blank" rel="noopener noreferrer" class="btn">
+      <div class="btn-content">
+        <i class="fab fa-youtube"></i>
+        <span>La mia squadra di calcio</span>
+      </div>
+    </a>
+
+    <button class="btn" id="emailBtn">
+      <div class="btn-content">
+        <i class="fas fa-envelope"></i>
+        <span>Inviami una Email</span>
+      </div>
+    </button>
+  </main>
+
+  <div class="stats-badge">
+    <div class="stat-item">
+      <div class="stat-number">18</div>
+      <div class="stat-label">Anni</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">📚</div>
+      <div class="stat-label">Studente</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">🎯</div>
+      <div class="stat-label">Motivato</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Realizzato con ❤️ | Andrea Simonazzi © 2026</p>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal" id="emailModal">
+    <div class="modal-content">
+      <span class="modal-close" id="closeModal">&times;</span>
+      <h2>📧 Contattami</h2>
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="name">Nome *</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Messaggio *</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Invia Messaggio</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ===== DARK MODE =====
+    const pulsante = document.getElementById('theme-toggle');
+    const corpo = document.body;
+
+    // Carica il tema salvato dal localStorage
+    const temaSalvato = localStorage.getItem('tema') || 'light';
+    if (temaSalvato === 'dark') {
+      corpo.classList.add('dark-mode');
+      pulsante.innerText = "☀️ Modalità Luce";
+    }
+
+    // Ascolta i click del pulsante tema
+    pulsante.addEventListener('click', function() {
+      console.log('Bottone tema cliccato!');
+      // Accendi/Spegni la classe dark-mode
+      corpo.classList.toggle('dark-mode');
+      
+      // Cambia il testo del bottone
+      if (corpo.classList.contains('dark-mode')) {
+        pulsante.innerText = "☀️ Modalità Luce";
+        localStorage.setItem('tema', 'dark');
+        console.log('Dark mode attivo');
+      } else {
+        pulsante.innerText = "🌙 Modalità Notte";
+        localStorage.setItem('tema', 'light');
+        console.log('Light mode attivo');
+      }
+    });
+
+    // ===== RIPPLE EFFECT =====
+    document.querySelectorAll('.btn').forEach(button => {
+      button.addEventListener('click', function(e) {
+        if (this.id !== 'emailBtn') {
+          const ripple = document.createElement('span');
+          ripple.style.position = 'absolute';
+          ripple.style.borderRadius = '50%';
+          ripple.style.background = 'rgba(255, 255, 255, 0.6)';
+          ripple.style.width = '20px';
+          ripple.style.height = '20px';
+          ripple.style.animation = 'rippleAnimation 0.6s ease-out';
+          const rect = this.getBoundingClientRect();
+          ripple.style.left = (e.clientX - rect.left) + 'px';
+          ripple.style.top = (e.clientY - rect.top) + 'px';
+          this.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 600);
+        }
+      });
+    });
+
+    // Stile per l'animazione del ripple
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes rippleAnimation {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // ===== MODAL CONTACT FORM =====
+    const emailBtn = document.getElementById('emailBtn');
+    const emailModal = document.getElementById('emailModal');
+    const closeModal = document.getElementById('closeModal');
+    const contactForm = document.getElementById('contactForm');
+
+    emailBtn.addEventListener('click', () => {
+      emailModal.classList.add('show');
+    });
+
+    closeModal.addEventListener('click', () => {
+      emailModal.classList.remove('show');
+    });
+
+    // Chiudi modal quando clicchi fuori
+    window.addEventListener('click', (e) => {
+      if (e.target === emailModal) {
+        emailModal.classList.remove('show');
+      }
+    });
+
+    // Gestisci l'invio del form
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+
+      // Crea il link mailto con i dati del form
+      const mailtoLink = `mailto:andrea.simonazzi07@gmail.com?subject=Contatto da ${encodeURIComponent(name)}&body=${encodeURIComponent(`Nome: ${name}\nEmail: ${email}\n\nMessaggio:\n${message}`)}`;
+
+      // Apri il client email
+      window.location.href = mailtoLink;
+
+      // Pulisci il form
+      contactForm.reset();
+      emailModal.classList.remove('show');
+
+      // Mostra messaggio di successo
+      alert('✅ Messaggio pronto per essere inviato! Si aprirà il tuo client email.');
+    });
+  </script>
+</body>
+
+</html>
